@@ -26,6 +26,9 @@ def filter_properties_by_minimum_price(minimum_price: int, properties: List[Dict
     return list(filter(lambda x: x["price"] >= minimum_price, properties))
 
 def calculate_average_price(prices: List[int]):
+    if len(prices) == 0:
+        return 0
+
     return sum(prices) / len(prices)
 
 def calculate_average_price_per_location(properties: List[Dict[str: str]]):
@@ -54,7 +57,10 @@ def find_properties_per_location(properties: List[Dict[str: str]]):
     return location_map
 
 def find_cheapest_property(properties: List[Dict[str: str]]):
-    cheapest = properties[0] if len(properties) > 0 else {"price": 0}
+    if len(properties) == 0:
+        return {}
+
+    cheapest = properties[0]
 
     for property in properties:
         if property["price"] < cheapest["price"]:
@@ -63,12 +69,13 @@ def find_cheapest_property(properties: List[Dict[str: str]]):
     return cheapest
 
 def find_most_expensive_property(properties: List[Dict[str: str]]):
-    most_expensive = properties[0] if len(properties) > 0 else {"price": 0}
+    if len(properties) == 0:
+        return {}
+
+    most_expensive = properties[0]
 
     for property in properties:
         if property["price"] > most_expensive["price"]:
             most_expensive = property
 
     return most_expensive
-
-main()

@@ -21,7 +21,8 @@ def main():
     minimum_price = 1000000
     filter_by_minimum_price = filter_properties_by_minimum_price(minimum_price, properties)
 
-    return { "avg_price": average_price, "most_expensive": most_expensive, "cheapest": cheapest, "properties_per_location": find_properties_per_location, "average_price_per_location": average_price_per_location, "filter_by_minimum_price": filter_properties_by_minimum_price }
+    return { "avg_price": average_price, "most_expensive": most_expensive, "cheapest": cheapest, "properties_per_location": properties_per_location, "average_price_per_location": average_price_per_location, "filter_by_minimum_price": filter_by_minimum_price }
 
 if __name__ == "__main__":
     result = main()
+    print(json.dumps(result, indent=2))
