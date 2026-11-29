@@ -111,7 +111,6 @@ class TestAnalysisFunctions(unittest.TestCase):
         for property in filtered_data:
             ids.append(property["id"])
 
-        print(ids)
         self.assertNotEqual(ids, ["P002", "P004"], "Shouldn't match disqualifying ids.")
 
     def test_filter_properties_by_minimum_price_on_empty_list(self):
