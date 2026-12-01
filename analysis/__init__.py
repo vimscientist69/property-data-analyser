@@ -29,7 +29,14 @@ def calculate_average_price(prices: List[int]):
     if len(prices) == 0:
         return 0
 
+    ensure_only_integer_values_in_list(prices)
     return sum(prices) / len(prices)
+
+def ensure_only_integer_values_in_list(numeric_list: List[int]):
+    for idx, li_item in enumerate(numeric_list):
+        if not isinstance(li_item, int) or isinstance(li_item, bool):
+            raise TypeError(f"Items must be integer values. Item with index '{idx}' is a '{type(li_item).__name__}'.")
+            
 
 def calculate_average_price_per_location(properties: List[Dict[str, str]]):
     properties_prices_grouped_by_location : Dict[str, List[int]] = {}

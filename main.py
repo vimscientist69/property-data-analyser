@@ -1,4 +1,3 @@
-from typing import List, Dict
 import json
 from analysis import calculate_average_price, find_most_expensive_property, find_cheapest_property, find_properties_per_location, calculate_average_price_per_location, filter_properties_by_minimum_price
 
