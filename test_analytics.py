@@ -49,11 +49,13 @@ class TestAnalysisFunctions(unittest.TestCase):
             ["50000"],
             [False],
         ]
-        for invalid_prices in invalid_inputs:
-            with self.assertRaises(TypeError) as context:
-                calculate_average_price(invalid_prices)
-            self.assertIn("Items must be integer values. Item with index", str(context.exception))
-            self.assertIn(type(invalid_prices[0]).__name__, str(context.exception))
+        for idx, invalid_prices in enumerate(invalid_inputs):
+            with self.subTest(f"Invalid data sample {idx+1}", i=idx):
+                with self.assertRaises(TypeError) as context:
+                    calculate_average_price(invalid_prices)
+
+                self.assertIn("Items must be integer values. Item with index", str(context.exception))
+                self.assertIn(type(invalid_prices[0]).__name__, str(context.exception))
 
     def test_find_most_expensive_property(self):
         most_expensive_property = find_most_expensive_property(self.properties)
@@ -64,9 +66,10 @@ class TestAnalysisFunctions(unittest.TestCase):
         self.assertEqual(most_expensive_property, {}, "Should find no property.")
 
     def test_find_most_expensive_property_raises_key_error_with_invalid_data(self):
-        for sample in self.invalid_data_samples:
-            with self.assertRaises(KeyError):
-                find_most_expensive_property(sample)
+        for idx, sample in enumerate(self.invalid_data_samples):
+            with self.subTest(f"Invalid data sample {idx+1}", i=idx):
+                with self.assertRaises(KeyError):
+                    find_most_expensive_property(sample)
 
     def test_find_cheapest_property(self):
         cheapest = find_cheapest_property(self.properties)
@@ -77,32 +80,35 @@ class TestAnalysisFunctions(unittest.TestCase):
         self.assertEqual(cheapest, {}, "Should find no cheapest property")
 
     def test_find_cheapest_property_raises_key_error_with_invalid_data(self):
-        for sample in self.invalid_data_samples:
-            with self.assertRaises(KeyError):
-                find_cheapest_property(sample)
+        for idx, sample in enumerate(self.invalid_data_samples):
+            with self.subTest(f"Invalid data sample {idx+1}", i=idx):
+                with self.assertRaises(KeyError):
+                    find_cheapest_property(sample)
 
-    def test_check_number_of_properties_per_location(self):
+    def test_count_properties_per_location(self):
         properties_per_location = find_properties_per_location(self.properties)
         self.assertEqual(properties_per_location["Sandton"], 3, "Should find correct number of properties in Sandton.")
         self.assertEqual(properties_per_location["Randburg"], 2, "Should find correct number of properties in Randburg.")
 
-    def test_find_no_number_of_properties_per_location_on_empty_list(self):
+
+    def test_find_properties_per_location_returns_empty_dictionary(self):
         properties_per_location = find_properties_per_location([])
         self.assertEqual(properties_per_location, {}, "Should find empty dictionary with empty list of properties.")
 
-    def test_calculate_correct_average_price_per_location(self):
+    def test_calculate_average_price_per_location(self):
         price_per_location = calculate_average_price_per_location(self.properties)
         self.assertEqual(price_per_location["Sandton"], 1800000, "Should match average price in Sandton.")
         self.assertEqual(price_per_location["Randburg"], 900000, "Should match average price in Randburg.")
 
-    def test_calculate_no_average_price_per_location_on_empty_list(self):
+    def test_calculate_average_price_per_location_with_empty_list(self):
         price_per_location = calculate_average_price_per_location([])
         self.assertEqual(price_per_location, {}, "Should find no average price per location.")
 
     def test_calculate_average_price_per_location_raises_key_error_with_invalid_data(self):
-        for sample in self.invalid_data_samples:
-            with self.assertRaises(KeyError):
-                calculate_average_price_per_location(sample)
+        for idx, sample in enumerate(self.invalid_data_samples):
+            with self.subTest(f"Invalid data sample {idx+1}", i=idx):
+                with self.assertRaises(KeyError):
+                    calculate_average_price_per_location(sample)
 
     def test_filter_properties_by_minimum_price_matches_correct_properties(self):
         minimum_price = 1000000
@@ -121,9 +127,10 @@ class TestAnalysisFunctions(unittest.TestCase):
         self.assertEqual(filtered_data, [], "Should find no properties that match minimum price.")
 
     def test_filter_properties_by_minimum_price_raises_key_error_with_invalid_data(self):
-        for sample in self.invalid_data_samples:
-            with self.assertRaises(KeyError):
-                filter_properties_by_minimum_price(1000000, sample)
+        for idx, sample in enumerate(self.invalid_data_samples):
+            with self.subTest(f"Invalid data sample {idx+1}", i=idx):
+                with self.assertRaises(KeyError):
+                    filter_properties_by_minimum_price(1000000, sample)
 
 if __name__ == "__main__":
     unittest.main()
