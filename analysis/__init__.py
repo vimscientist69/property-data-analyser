@@ -25,9 +25,9 @@ def main():
 def filter_properties_by_minimum_price(minimum_price: int, properties: List[Dict[str, str]]):
     return list(filter(lambda x: x["price"] >= minimum_price, properties))
 
-def calculate_average_price(prices: List[int]):
+def calculate_average_price(prices: List[int]) -> float | None:
     if len(prices) == 0:
-        return 0
+        return None
 
     ensure_only_integer_values_in_list(prices)
     return sum(prices) / len(prices)

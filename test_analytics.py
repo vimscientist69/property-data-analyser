@@ -42,7 +42,7 @@ class TestAnalysisFunctions(unittest.TestCase):
 
     def test_calculate_average_price_with_empty_list(self):
         avg_price = calculate_average_price([])
-        self.assertEqual(avg_price, 0, f"Average price should be zero.")
+        self.assertEqual(avg_price, None, f"Average price should be zero.")
 
     def test_calculate_average_price_raises_type_error_with_invalid_data(self):
         invalid_inputs = [
@@ -87,9 +87,7 @@ class TestAnalysisFunctions(unittest.TestCase):
 
     def test_count_properties_per_location(self):
         properties_per_location = find_properties_per_location(self.properties)
-        self.assertEqual(properties_per_location["Sandton"], 3, "Should find correct number of properties in Sandton.")
-        self.assertEqual(properties_per_location["Randburg"], 2, "Should find correct number of properties in Randburg.")
-
+        self.assertEqual(properties_per_location, {"Sandton": 3, "Randburg": 2}, "Should find correct number of properties.")
 
     def test_find_properties_per_location_returns_empty_dictionary(self):
         properties_per_location = find_properties_per_location([])
@@ -97,8 +95,11 @@ class TestAnalysisFunctions(unittest.TestCase):
 
     def test_calculate_average_price_per_location(self):
         price_per_location = calculate_average_price_per_location(self.properties)
-        self.assertEqual(price_per_location["Sandton"], 1800000, "Should match average price in Sandton.")
-        self.assertEqual(price_per_location["Randburg"], 900000, "Should match average price in Randburg.")
+        self.assertEqual(
+            price_per_location,
+            {"Sandton": 1800000, "Randburg": 900000},
+            "Should calculate the correct average prices for each location."
+        )
 
     def test_calculate_average_price_per_location_with_empty_list(self):
         price_per_location = calculate_average_price_per_location([])
@@ -118,12 +119,28 @@ class TestAnalysisFunctions(unittest.TestCase):
         for property in filtered_data:
             ids.append(property["id"])
 
-        self.assertEqual(ids, ["P001", "P003", "P005"], "Should return the IDs of properties meeting the minimum price.")
+        self.assertEqual(
+            ids,
+            ["P001", "P003", "P005"],
+            f"Should return the IDs of properties meeting the minimum price of '{minimum_price}'."
+        )
+
+    def test_filter_properties_by_minimum_price_includes_threshold(self):
+        threshold_minimum_price = 950_000
+        filtered_data = filter_properties_by_minimum_price(threshold_minimum_price, self.properties)
+
+        ids = []
+        for property in filtered_data:
+            ids.append(property["id"])
+
+        self.assertEqual(
+            ids,
+            ["P001", "P003", "P004", "P005"],
+            f"Should return the IDs of properties meeting the minimum price of '{threshold_minimum_price}'."
+        )
 
     def test_filter_properties_by_minimum_price_on_empty_list(self):
-        minimum_price = 1000000
-        filtered_data = filter_properties_by_minimum_price(minimum_price, [])
-
+        filtered_data = filter_properties_by_minimum_price(950000, [])
         self.assertEqual(filtered_data, [], "Should find no properties that match minimum price.")
 
     def test_filter_properties_by_minimum_price_raises_key_error_with_invalid_data(self):
