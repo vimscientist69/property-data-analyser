@@ -42,7 +42,7 @@ class TestAnalysisFunctions(unittest.TestCase):
 
     def test_calculate_average_price_with_empty_list(self):
         avg_price = calculate_average_price([])
-        self.assertEqual(avg_price, None, f"Average price should be zero.")
+        self.assertIsNone(avg_price, f"Average price should be None.")
 
     def test_calculate_average_price_raises_type_error_with_invalid_data(self):
         invalid_inputs = [

@@ -1,5 +1,12 @@
 import json
-from analysis import calculate_average_price, find_most_expensive_property, find_cheapest_property, find_properties_per_location, calculate_average_price_per_location, filter_properties_by_minimum_price
+from analysis import (
+    calculate_average_price,
+    find_most_expensive_property,
+    find_cheapest_property,
+    find_properties_per_location,
+    calculate_average_price_per_location,
+    filter_properties_by_minimum_price
+)
 
 def main():
     properties = [
@@ -10,7 +17,7 @@ def main():
         {"id": "P005", "price": 1_700_000, "bedrooms": 3, "location": "Sandton"},
     ]
     prices = [property["price"] for property in properties]
-    average_price = calculate_average_price(prices) if len(prices) > 0 else 0
+    average_price = calculate_average_price(prices)
 
     most_expensive = find_most_expensive_property(properties)
     cheapest = find_cheapest_property(properties)
